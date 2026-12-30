@@ -17,11 +17,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java 25 for Gradle and Java 21 bytecode
+      - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: '21'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
@@ -31,10 +31,13 @@ jobs:
       - name: Build remapped mod
         run: gradle --no-daemon clean build
 
-      - name: Upload JAR
+      - name: Upload remapped JAR
         uses: actions/upload-artifact@v4
         with:
-          name: AetherVisuals-Minecraft-1.21.1
-          path: build/libs/*-all.jar
-          if-no-files-found: warn
+          name: AetherVisuals-Minecraft-1.21.11
+          path: |
+            build/libs/aether-visuals-*.jar
+            !build/libs/*-sources.jar
+            !build/libs/*-dev.jar
+          if-no-files-found: error
           retention-days: 30
