@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "aether_visuals",
+  "version": "${version}",
+  "name": "Aether Visuals",
+  "description": "A lightweight client-side visuals and performance project.",
+  "authors": [
+    "akkmeta50-spec"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.aether.visuals.AetherVisualsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
