@@ -17,18 +17,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java 21
-        uses: actions/setup-java@v4
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
         with:
-          distribution: temurin
-          java-version: '21'
+          distribution: microsoft
+          java-version: '25'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.9.4'
 
-      - name: Build remapped mod
+      - name: Build remapped mod (Java 21 bytecode)
         run: gradle --no-daemon clean build
 
       - name: Upload remapped JAR
