@@ -1,6 +1,6 @@
 # Aether Visuals
 
-Client-side Fabric project for Minecraft 1.21.1.
+Client-side Fabric project for Minecraft 1.21.11.
 
 ## Current baseline
 - Right Shift opens the custom Click GUI.
@@ -13,16 +13,16 @@ Client-side Fabric project for Minecraft 1.21.1.
 The roadmap entries are visibly marked as planned in the GUI; they are not represented as implemented features yet.
 
 ## Build
-Requires JDK 21 for Minecraft 1.21.1. GitHub Actions runs the Gradle build and uploads the remapped mod JAR as an artifact.
+Requires JDK 21. GitHub Actions builds the remapped mod JAR on every push to `main`.
 
 ## Install
-Put the built `aether-visuals-*.jar` in the `.minecraft/mods` folder together with Fabric API for Minecraft 1.21.1.
+Put the built `aether-visuals-*.jar` in the `.minecraft/mods` folder together with Fabric API for Minecraft 1.21.11.
 
 ## Controls
 - `Right Shift`: open/close Click GUI
 - `Escape`: close Click GUI
 
 ## Project
-- Minecraft: 1.21.1
+- Minecraft: 1.21.11
 - Loader: Fabric
 - Java bytecode target: 21
