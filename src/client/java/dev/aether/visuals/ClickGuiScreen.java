@@ -1,7 +1,9 @@
 package dev.aether.visuals;
 
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 
@@ -49,7 +51,7 @@ public final class ClickGuiScreen extends Screen {
 
         context.drawText(this.textRenderer, Text.literal("AETHER"), x + 24, y + 18, 0xFFF4F1FF, false);
         context.drawText(this.textRenderer, Text.literal("VISUALS  /  CLIENT SETTINGS"), x + 24, y + 35, 0xFF8F9AB0, false);
-        context.drawText(this.textRenderer, Text.literal("1.21.1  •  BUILD 0.1.0"), x + panelWidth - 150, y + 25, 0xFF8792A8, false);
+        context.drawText(this.textRenderer, Text.literal("1.21.11  •  BUILD 0.1.1"), x + panelWidth - 150, y + 25, 0xFF8792A8, false);
 
         for (int i = 0; i < TITLES.length; i++) {
             int rowY = y + 82 + i * 47;
@@ -129,11 +131,13 @@ public final class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(Click click, boolean doubled) {
+        if (click.button() != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            return super.mouseClicked(click, doubled);
         }
 
+        double mouseX = click.x();
+        double mouseY = click.y();
         int panelWidth = Math.min(PANEL_WIDTH, this.width - 24);
         int panelHeight = Math.min(PANEL_HEIGHT, this.height - 20);
         int x = (this.width - panelWidth) / 2;
@@ -163,16 +167,16 @@ public final class ClickGuiScreen extends Screen {
             return true;
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+    public boolean keyPressed(KeyInput input) {
+        if (input.key() == GLFW.GLFW_KEY_ESCAPE) {
             this.close();
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(input);
     }
 
     @Override
